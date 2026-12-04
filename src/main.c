@@ -2,6 +2,7 @@
 #include "input.h"
 #include "output.h"
 #include "queue.h"
+#include "sort.h"
 
 
 int main(void){
@@ -18,6 +19,8 @@ int main(void){
         printf("Ошибка ввода!\n");
         return 1;
     }
+    output_queue(stdout, &queue);
+    select_sort(&queue);
     output_queue(stdout, &queue);
     queue_clear(&queue);
     return 0;

@@ -15,7 +15,8 @@ typedef struct{
 } Queue;
 
 void queue_init(Queue *q);
-int queue_push(Queue *q, double value);
+int queue_push(Queue *q, double value);  // значение в конец
+void append_node(Queue *q, Node *node);  // готовую ноду в конец
 int queue_pop(Queue *q, double *value);
 void queue_clear(Queue *q);
 

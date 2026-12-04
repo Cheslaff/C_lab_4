@@ -31,6 +31,19 @@ int queue_push(Queue *q, double value){
 }
 
 
+void append_node(Queue *q, Node *node){
+    node->next = NULL;
+    if (q->tail == NULL){
+        q->head = node;
+    }
+    else{
+        q->tail->next = node;
+    }
+    q->tail = node;
+    q->size++;
+}
+
+
 int queue_pop(Queue *q, double *value){
     Node *first = q->head;
     if (first == NULL){
