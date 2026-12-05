@@ -3,6 +3,6 @@
 
 #include "queue.h"
 
-int input_parse(const char *text, Queue *q);
+int input_parse(char *text, Queue *q);
 
 #endif

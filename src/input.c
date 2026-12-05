@@ -2,8 +2,10 @@
 #include <stdlib.h>
 #include "input.h"
 
-int input_parse(const char *text, Queue *q){
-    const char *p = text;
+int input_parse(char *text, Queue *q){
+    char *end;
+    double value;
+    char *p = text;
     while (1){
         while (isspace((unsigned char)*p)){
             p++;
@@ -11,9 +13,8 @@ int input_parse(const char *text, Queue *q){
         if (*p == '\0'){
             break;
         }
-
-        char *end;
-        double value = strtod(p, &end);
+        
+        value = strtod(p, &end);
         if (end == p || queue_push(q, value)==1){
             queue_clear(q);
             return 1;

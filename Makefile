@@ -1,4 +1,4 @@
-OBJS = src/main.o src/queue.o src/input.o src/output.o src/sort.o
+OBJS = src/main.o src/queue.o src/input.o src/output.o src/sort.o src/fileio.o
 CFLAGS = -Iinclude
 
 lab4: $(OBJS)
@@ -18,3 +18,6 @@ src/output.o: src/output.c
 
 src/sort.o: src/sort.c
 	gcc $(CFLAGS) -c src/sort.c -o src/sort.o
+
+src/fileio.o: src/fileio.c
+	gcc $(CFLAGS) -c src/fileio.c -o src/fileio.o
